@@ -12,8 +12,8 @@ Depo: https://github.com/edagv/Bil545_Proje1_Group09
 | Üye 2 | Yasin Öztürk | 264327004 |
 | Üye 3 | İslam Işık | 264327001 |
 
-**Grup adı:** Ödev
-**GitHub deposu:** [GitHub Repo URL]  
+**Grup adı:** Ödev  
+**GitHub deposu:**  https://github.com/edagv/Bil545_Proje1_Group09  
 **Seçilen konu:** 9.15 (Banka hesabı açılışında dolandırıcılık - Bank Account Fraud Dataset, NeurIPS 2022)  
 **Grup tipi:** 1–3 kişi (Temel kapsam: Bölüm 1, Bölüm 2, Bölüm 3)  
 **İletişim Sorumlusu:** Eda Güvenç -eda.guvenc@st.uskudar.edu.tr  
@@ -27,105 +27,59 @@ sızıntısız Pipeline, tekrarlı katmanlı ve iç içe çapraz doğrulama, mod
 arası istatistiksel test ve hedefe yönelik birliktelik kuralları.
 Sınıflar dengesiz olduğu için (≈%1,1) doğruluk yerine PR-AUC kullanılır.
 
-## Veri kümesi ve lisansı
-- Ad: Bank Account Fraud Dataset Suite (NeurIPS 2022), dosya: Base.csv
-- Kaynak: Kaggle, sgpjesus/bank-account-fraud-dataset-neurips-2022
-- Boyut: 1.000.000 satır, 32 sütun; hedef: fraud_bool
-- Not: veri sentetik ama gerçek veriden türetilmiştir; hedef bir vekildir
-  (bankanın yakaladığı dolandırıcılık).
-- Lisans: CC BY-NC-SA 4.0
-- Çalışma örneklemi: 50.000 satır, month ve fraud_bool'a göre tabakalı.
+## Veri kümesi ve lisansı  
+| | |
+|---|---|
+| **Veri kümesi** | Bank Account Fraud Dataset (Base.csv) |
+| **Kaynak** | https://www.kaggle.com/datasets/sgpjesus/bank-account-fraud-dataset-neurips-2022 (Jesus vd., 2022, NeurIPS Datasets and Benchmarks) |
+| **Lisans** | CC BY-NC-SA 4.0 |
+| **Boyut** | 1.000.000 × 32; çalışmada `month` ve `fraud_bool` kırılımına göre tabakalı 50.000 × 32 örneklem (`random_state=42`) |
+| **Hedef değişken** | `fraud_bool`: başvurunun dolandırıcılık olarak etiketlenmesi (1) ya da olmaması (0); pozitif oran ≈ %1,10 |
 
-##  Veriyi indirme
-Veri boyutu sebebiyle github içerisine eklenememiştir ancak defterdeki yükleme hücresi kagglehub ile indirir:
-`kagglehub.dataset_download("sgpjesus/bank-account-fraud-dataset-neurips-2022")`.
+**Verinin indirilmesi:** Veri bu depoda yoktur. Defterin "Veriyi yükleme" hücresi `kagglehub.dataset_download("sgpjesus/bank-account-fraud-dataset-neurips-2022")` ile `Base.csv` dosyasını indirir  
 
-##  Defteri çalıştırma
-1. `BIL545_Proje1_Group09.ipynb` dosyasını Colab'da açın.
-2. Çalışma Zamanı → Tümünü çalıştır. Toplam süre: yaklaşık [...] dk.
-3. Sürümler ilk hücrede yazdırılır; tohum SEED = 42.
+## Sunum videosu
 
-## Proje 1 sonuçlarının özeti
+(https://drive.google.com/drive/folders/1s1gBgaXTTdzcsMyDYjjwbdQe5xaYvPlg?usp=drive_link) (bağlantıya sahip olan herkes görüntüleyebilir). Her üye kendi bölümünü anlatır.  
 
-### Sınıflandırma modelleri
-Sonuçlar 5 katlı, [3] tekrarlı katmanlı çapraz doğrulamada ortalama ± standart
-sapmadır. Sınıflar dengesiz olduğu için (dolandırıcılık ≈ %1,1) ana ölçüt
-PR-AUC'dir; doğruluk kullanılmamıştır. Rastgele bir sınıflayıcının PR-AUC değeri
-pozitif oranına (≈ 0,011) eşittir.
-
-| Model | PR-AUC | ROC-AUC | Yakalama @%5 yanlış alarm |
-|---|---|---|---|
-| Baseline (DummyClassifier) | [...] | [...] | [...] |
-| Karar ağacı | [...] | [...] | [...] |
-| k-NN (k=50) | [...] | [...] | [...] |
-| Rastgele orman | [...] | [...] | [...] |
-| Gradyan artırma (HistGB) | [...] | [...] | [...] |
-
-Lojistik regresyon (1.6, 5×5 ÇD): PR-AUC 0,128 ± 0,023, ROC-AUC 0,874 ± 0,014;
-baseline PR-AUC 0,011.
-
-Nihai tercih: [model]. [En iyi iki model arasındaki farkın nasıl yorumlandığı.]
-İstatistiksel test ([McNemar / 5×2cv t-testi]): p = [...]. [Fark anlamlı çıkmadıysa:
-"Bu fark istatistiksel olarak kanıtlanmış bir üstünlük değildir."]
-
-Zamansal doğrulama (2.1b, geçmişle eğit, sonraki ayı tahmin et): [...].
-Optimist yanlılık (2.3): GridSearchCV.best_score_ = [...]; iç içe ÇD
-[...] ± [...]; iyimserlik (iç − dış) = [...] ± [...].
-
-Kaydedilen [dosya adı], 2.5'te [tanımı] Pipeline'dır; [2.3'ün sonucu mudur,
-değil midir].
-
-### Veri sızıntısının etkisi
-Ön işlemenin (imputer, ölçekleyici, OHE) tüm veride yapıldığı yanlış kurulumla
-Pipeline içindeki doğru kurulum karşılaştırıldı (5×5 ÇD, PR-AUC):
-- Yanlış kurulum: 0,1189 ± 0,0224
-- Doğru kurulum: 0,1189 ± 0,0223
-
-Yorum: Bu kurulumda fark görülmedi. Medyan, ölçek ve OHE kategorileri gibi
-etiket kullanmayan ön işleme adımlarının sızdırdığı bilgi çok azdır; sızıntı asıl
-olarak hedefi kullanan adımlarda (hedef kodlama, öznitelik seçimi) beklenir.
-[1.4'teki hedef kodlama karşılaştırmasının sonucu: yanlış [...] vs doğru [...]
-ve bunun yorumu.] Ana analizlerde bütün ön işleme Pipeline içinde yapılır.
-
-### Eksiklik, veri küpü ve birliktelik kuralları
-- Eksiklik: en çok eksiği olan sütunlar intended_balcon_amount (%74,1),
-  prev_address_months_count (%71,6) ve bank_months_count (%25,0). add_indicator
-  etkisi (5×2 ÇD, PR-AUC): göstergesiz 0,117 ± 0,024, göstergeli 0,126 ± 0,021.
-  [Eksiklik mekanizması yorumu: MCAR / MAR / MNAR.]
-- Veri küpü: örneklemde genel dolandırıcılık oranı %1,10 (551 / 50.000);
-  [ay / yaş grubu / kanal kırılımı ve Simpson paradoksu bulgusu].
-- Birliktelik (Seçenek B, tablo ayrıklaştırılarak işleme çevrildi):
-  [sık öğe kümesi sayısı, min_support, max_len]; fraud_bool = 1 hedefli
-  [N] kural çıkarıldı. En dikkat çekici kural: [öncül] ⇒ dolandırıcılık
-  (güven [...], lift [...], Kulczynski [...]). Bu ilişkiler nedensellik göstermez.
-- Weka [sürüm] Apriori karşılaştırması: [Python ile eşleşen kural sayısı ve
-  farklar].
-
-Sınırlılıklar: hedef bir vekildir (bankanın yakaladığı dolandırıcılık); veri
-sentetik ve anonimleştirilmiştir; çalışma 50.000 satırlık örneklemle yapılmıştır.
-
-##Repo yapısı ve dosyalar
+## Depo yapısı
 .
 ├── README.md  
-├── Proje1/  
-│   ├── [Defter adı].ipynb  
-│   └── [2.5'te üretilen dosyalar, varsa: *.joblib, *.json]  
-└── Proje2/            (final teslimiyle eklenecek)  
+├── proje1/  
+│   ├── BIL545_Proje1_Group09.ipynb  
+│   ├── weka_kontrol.csv           (1.7 Weka girdisi: ilk 5.000 satır)  
+│   ├── baf_b3.arff                (3.4 Weka girdisi: ayrıklaştırılmış tablo)  
+│   └── weka_apriori_cikti.txt     (3.4 Weka ham çıktısı)  
+└── proje2/  
+    └── BIL545_Proje2_Group09.ipynb   (Proje 2 teslimine  eklenecek)  
 
-| Dosya | Açıklama |
-|---|---|
-| proje1/[defter].ipynb | Kodlar, çıktılar, grafikler, okuma notları, yorumlar, Weka karşılaştırmaları ve beyanlar |
-| [diğer dosyalar] | [defterin 2.5 bölümünde gerçekten ürettikleriniz] |
 
-Veri paylaşımı: Base.csv ve bundan türetilen temiz veri / OOF tahmin dosyaları
-depoya konmaz.Veri defterdeki indirme hücresiyle alınır.
+## Çalıştırma  
+
+1. Defteri Colab'da açın: [Proje 1 Colab bağlantısı] · [Proje 2 Colab bağlantısı]
+2. Veriyi yukarıdaki adımlarla yükleyin.
+3. **Çalışma Zamanı → Tümünü çalıştır.** Kütüphane sürümleri defterin ilk hücresinde yazdırılır. Bölüm 3'te `mlxtend==0.25.0` kurulur; sürüm farklı görünürse oturumu yeniden başlatıp tümünü yeniden çalıştırın. Tam çalışma yaklaşık 10–20 dakika sürer (2.1 ve 2.3 en uzun hücrelerdir).
+
+## Sonuç özeti
+
+### Proje 1 (vize)
+- **Baseline:** `DummyClassifier(prior)`: PR-AUC 0,0110, ROC-AUC 0,5000 (taban = pozitif oran). Weka ZeroR (ilk 5.000 satır): doğruluk %98,94, dolandırıcıların hiçbiri yakalanmadı.
+- **En iyi model:** `HistGradientBoostingClassifier`, PR-AUC 0,147 ± 0,026 (5×3 tekrarlı katmanlı ÇD, `month` modelde yok). Rastgele ormandan (0,124 ± 0,023) farkı McNemar (p = 0,94) ve 5×2 ÇD t-testiyle (p = 0,32) anlamlı bulunmadı; model, 2.1'de önceden belirlenen "en yüksek ortalama PR-AUC" kuralıyla seçildi.
+- **Sızıntı deneyi:** Ön işleme tüm veride yapıldığında PR-AUC 0,1189 ± 0,0224, `Pipeline` içinde 0,1189 ± 0,0223; bu veride ve bu adımlarla sızıntı ölçülebilir bir iyimserlik yaratmadı (hedefe bağlı adımlar için bunu genellemiyoruz).
+- **Önemli bulgular:**
+  - Doğruluk bu veride yanıltıcıdır; ana ölçüt PR-AUC. Yanlış alarm oranı %5'e ayarlandığında HistGB dolandırıcıların yaklaşık %47'sini yakalar, ancak uyarıların yaklaşık %9'u gerçek dolandırıcılıktır.
+  - Genişleyen pencereli zamansal doğrulamada rastgele ÇD'nin iyimser olduğuna dair kanıt bulunmadı (beş test ayıyla sınırlı, veri sentetik).
+  - Birliktelik analizinde en güçlü kurallar `device_os=windows` ve `housing_status=BA` etrafında toplandı (ör. `windows ∧ BA ∧ phone_home_valid=0`: lift 8,2); aynı iki öznitelik modelin permütasyon önemi sıralamasında da ilk ikidedir. Weka kontrolü yalnızca kesişen 4 kuralda hesabı doğruladı.
+
 
 ## Katkı beyanı
-| Üye | Alt başlıklar | İş (kod / analiz / yorum / sunum) | Sunumda anlattığı |
-|---|---|---|---|
-| Eda Güvenç | Bölüm 1 | [...] | 1.3 |
-| Yasin Öztürk | Bölüm 2 | [...] | 2.1 |
-| İslam Işık | Bölüm 3 | [...] | 3.3 |  
+
+| Üye | Çalıştığı alt başlıklar ve işler | Sunumda anlattığı alt başlık |
+|---|---|---|
+| Eda Güvenç | P1 Bölüm 1 (1.1–1.7): veri künyesi, keşifsel analiz, eksiklik analizi, kategorik kodlama, sızıntı deneyi, baseline ve lojistik regresyon, Weka kontrolü (ZeroR/J48); Kaufman okuma notu; Bölüm 1 yorumları | 1.5 Sızıntı deneyi |
+| Yasin Öztürk | P1 Bölüm 2 (2.1–2.5): model karşılaştırması ve zamansal doğrulama, karar ağacı yorumu, iç içe ÇD, McNemar ve 5×2 testi, Proje 2 çıktılarının kaydı; Dietterich okuma notu; Bölüm 2 yorumları | 2.3 İç içe çapraz doğrulama ve iyimser yanlılık |
+| İslam Işık | P1 Bölüm 3 (3.1–3.4): veri küpü ve Simpson kontrolü, ayrıklaştırma, hedefe yönelik birliktelik kuralları (lift, Kulczynski, IR), model önemiyle karşılaştırma, Weka kontrolü; Wu–Chen–Han okuma notu; Bölüm 3 yorumları | 3.3 Kurallar ve ilgi ölçütleri |
+
 
 ## Kaynaklar
 
@@ -140,4 +94,4 @@ depoya konmaz.Veri defterdeki indirme hücresiyle alınır.
 
 **Yapay Zeka Kullanım Beyanı**
 
-- Claude (Anthropic): Proje 1 defterinin ve README'nin ders yönergesine göre gözden geçirilmesinde,defterlerin hazırlanmasında destek alınmıştır .Önerilen değişiklikler grup üyeleri tarafından kontrol edilip uygulanmıştır.
+Bu projede Claude (Anthropic) yapay zekâ asistanı kullanıldı.Bölüm 1, Bölüm 2 ve Bölüm 3 için kod iskeletleri ve yorum/metin taslakları ile okuma notu taslakları Claude ile hazırlandı. Kodlar Colab'da ve Weka'da grup üyeleri tarafından gerçek veriyle çalıştırıldı ve yorumlar bu çıktılara göre yazıldı; Claude kodu yalnızca yapay (sentetik) veriyle sınadı. 
