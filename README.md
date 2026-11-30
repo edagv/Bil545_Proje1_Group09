@@ -37,9 +37,8 @@ Sınıflar dengesiz olduğu için (≈%1,1) doğruluk yerine PR-AUC kullanılır
 - Çalışma örneklemi: 50.000 satır, month ve fraud_bool'a göre tabakalı.
 
 ##  Veriyi indirme
-Veri depoya konmuştur ancak defterdeki yükleme hücresi kagglehub ile indirir:
-`kagglehub.dataset_download("sgpjesus/bank-account-fraud-dataset-neurips-2022")`. Alternatif: Base.csv Kaggle'dan indirilip
-github reposu içerisine yüklenmiştir.
+Veri boyutu sebebiyle github içerisine eklenememiştir ancak defterdeki yükleme hücresi kagglehub ile indirir:
+`kagglehub.dataset_download("sgpjesus/bank-account-fraud-dataset-neurips-2022")`.
 
 ##  Defteri çalıştırma
 1. `BIL545_Proje1_Group09.ipynb` dosyasını Colab'da açın.
