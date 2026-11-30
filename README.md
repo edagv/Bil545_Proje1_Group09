@@ -72,7 +72,9 @@ Sınıflar dengesiz olduğu için (≈%1,1) doğruluk yerine PR-AUC kullanılır
   - Birliktelik analizinde en güçlü kurallar `device_os=windows` ve `housing_status=BA` etrafında toplandı (ör. `windows ∧ BA ∧ phone_home_valid=0`: lift 8,2); aynı iki öznitelik modelin permütasyon önemi sıralamasında da ilk ikidedir. Weka kontrolü yalnızca kesişen 4 kuralda hesabı doğruladı.
 
 
-## Katkı beyanı
+## Katkı beyanı  
+
+Bu çalışmada GitHub deposundaki defterin (`.ipynb`) yüklenmesi, dosya düzeni ve sürüm yönetimi **Eda Güvenç** tarafından gerçekleştirilmiştir. Bununla birlikte ödevin analiz, kodlama, deneysel değerlendirme ve raporlama süreçlerindeki ilgili bölümlere tüm grup üyeleri eşit ve aktif katkı sağlamıştır.
 
 | Üye | Çalıştığı alt başlıklar ve işler | Sunumda anlattığı alt başlık |
 |---|---|---|
